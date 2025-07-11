@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intern Daily Attendance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="kcca.png" alt="KCCA Logo">
+            </div>
+            </header>
+
+        <div class="attendance-sheet-header">
+            <h2>INTERNSHIP DAILY ATTENDANCE SHEET FOR THE MONTH OF <span id="currentMonth"></span>, <span id="currentYear"></span></h2>
+            <p><strong>DIRECTORATE:</strong> <input type="text" id="directorate" value="Information Technology"></p>
+            <p><strong>COURSE NAME IN FULL:</strong> <input type="text" id="courseName" required></p>
+            <p><strong>UNIVERSITY:</strong> <input type="text" id="university" value="Makerere University Business School"></p>
+            <p><strong>DEPARTMENT/UNIT/DIVISION:</strong> <input type="text" id="department" value="IT Support"></p>
+            <p><strong>WEEK NO.:</strong> <input type="number" id="weekNo" value="1" min="1"></p>
+            <button id="logoutButton">Logout</button>
+        </div>
+
+        <form id="internActivityForm">
+            <div class="form-row">
+                <label for="date">DATE:</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+            <div class="form-row">
+                <label for="name">NAME:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-row">
+                <label for="tel">TEL:</label>
+                <input type="tel" id="tel" name="tel" placeholder="e.g., 07XXXXXXXX" required>
+            </div>
+            <div class="form-row activity-full-width">
+                <label for="activity">ACTIVITY/PERFORMED:</label>
+                <textarea id="activity" name="activity" rows="4" required></textarea>
+            </div>
+            <div class="form-row">
+                <label for="supervisor">SUPERVISOR:</label>
+                <input type="text" id="supervisor" name="supervisor" required>
+            </div>
+            <div class="form-row">
+                <label for="timeIn">TIME IN:</label>
+                <input type="time" id="timeIn" name="timeIn" required>
+            </div>
+            <div class="form-row">
+                <label for="timeOut">TIME OUT:</label>
+                <input type="time" id="timeOut" name="timeOut" required>
+            </div>
+            <div class="form-row">
+                <label for="signature">SIGNATURE:</label>
+                <input type="text" id="signature" name="signature" required>
+            </div>
+            <button type="submit" class="submit-button">Add Activity</button>
+        </form>
+
+        <div class="activity-list">
+            <h3>Recorded Activities:</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>S/N</th>
+                        <th>Date</th>
+                        <th>Name</th>
+                        <th>Tel</th>
+                        <th>Activity/Performed</th>
+                        <th>Supervisor</th>
+                        <th>Time In</th>
+                        <th>Time Out</th>
+                        <th>Signature</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="activityTableBody">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="attendance.js"></script>
+</body>
+</html>
